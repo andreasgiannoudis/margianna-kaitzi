@@ -9,6 +9,7 @@ import Services from '@/components/Services';
 import AreasOfSupport from '@/components/AreasOfSupport';
 import Process from '@/components/Process';
 import BookingModal from '@/components/BookingModal';
+import Footer from '@/components/Footer';
 
 export default function Home() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -36,11 +37,14 @@ export default function Home() {
       {/* Client Journey / Process */}
       <Process onBookClick={() => setIsBookingOpen(true)} />
 
+      {/* Footer */}
+      <Footer onBookClick={() => setIsBookingOpen(true)} />
+
       {/* Booking Modal */}
-      <BookingModal 
-        isOpen={isBookingOpen} 
-        onClose={() => setIsBookingOpen(false)} 
-        calLink={process.env.NEXT_PUBLIC_CAL_LINK || 'username/therapy-session'} 
+      <BookingModal
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
+        calLink={process.env.NEXT_PUBLIC_CAL_LINK || 'username/therapy-session'}
       />
     </main>
   );
