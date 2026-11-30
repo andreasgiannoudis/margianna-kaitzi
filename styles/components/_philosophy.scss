@@ -1,0 +1,109 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.philosophy-section {
+  background-color: $color-bg-secondary;
+  border-top: 1px solid rgba($color-border, 0.6);
+  border-bottom: 1px solid rgba($color-border, 0.6);
+  padding: 7rem 3rem;
+
+  @media (max-width: 768px) {
+    padding: 4.5rem 1.5rem;
+  }
+}
+
+.philosophy-container {
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.philosophy-header {
+  text-align: center;
+  max-width: 48rem;
+  margin: 0 auto 5rem;
+
+  .philosophy-subtitle {
+    display: inline-block;
+    font-family: $font-sans;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-text-muted;
+    margin-bottom: 1rem;
+  }
+
+  .philosophy-heading {
+    font-family: $font-serif;
+    font-size: clamp(2.25rem, 3.8vw, 3.5rem);
+    font-weight: 400;
+    color: $color-text-main;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+  }
+
+  .philosophy-quote {
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: $color-text-muted;
+    max-width: 38rem;
+    margin: 0 auto;
+  }
+}
+
+.philosophy-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 2.5rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pillar-card {
+  background-color: $color-surface;
+  padding: 3rem 2.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba($color-border, 0.8);
+  box-shadow: 0 10px 30px -10px rgba($color-text-main, 0.02);
+  transition: $transition-smooth;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px -12px rgba($color-text-main, 0.06);
+    border-color: darken($color-border, 10%);
+  }
+
+  .pillar-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: $color-bg-secondary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text-main;
+    margin-bottom: 1.75rem;
+  }
+
+  .pillar-title {
+    font-family: $font-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: $color-text-main;
+    margin-bottom: 0.85rem;
+  }
+
+  .pillar-text {
+    font-family: $font-sans;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: $color-text-muted;
+    line-height: 1.7;
+  }
+}

@@ -1,0 +1,18 @@
+// abstracts/_variables.scss
+
+// Clean, Minimalist High-End Gallery Palette
+$color-bg-primary: #FFFFFF;     // Pristine gallery white
+$color-bg-secondary: #F4F1EA;   // Soft warm stone / minimal taupe accent
+$color-surface: #FAFAFA;        // Subtle elevated card surface
+$color-border: #E8E2D5;         // Delicate, refined organic border
+$color-text-main: #141B18;      // Deep obsidian charcoal-green
+$color-text-muted: #5C6560;     // Balanced slate-sage for readability
+$color-accent: #3E4E44;         // Deep muted olive accent
+
+// Typography
+$font-serif: 'Cormorant Garamond', Georgia, serif;
+$font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+
+// Transitions & Elevations
+$transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+$shadow-luxury: 0 20px 40px -15px rgba(20, 27, 24, 0.04);

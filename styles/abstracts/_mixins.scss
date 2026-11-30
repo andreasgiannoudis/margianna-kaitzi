@@ -1,0 +1,35 @@
+// abstracts/_mixins.scss
+@use 'variables' as *;
+
+@mixin glass-panel {
+  background: rgba($color-surface, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba($color-border, 0.8);
+  box-shadow: $shadow-luxury;
+}
+
+@mixin luxury-button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.1rem 2.5rem;
+  background-color: $color-text-main;
+  color: $color-bg-primary;
+  font-family: $font-sans;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  transition: $transition-smooth;
+  cursor: pointer;
+
+  &:hover {
+    background-color: lighten($color-text-main, 10%);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba($color-text-main, 0.15);
+  }
+}
