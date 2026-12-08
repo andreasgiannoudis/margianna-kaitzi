@@ -11,74 +11,147 @@ interface AreasOfSupportProps {
 const helpAreas = [
   {
     number: '01',
-    title: 'Anxiety & Chronic Stress',
+    title: 'Άγχος & Χρόνιο Στρες',
     description:
-      'Navigating overwhelming worry, panic responses, physical tension, and daily burnout with proven cognitive and somatic techniques.',
+      'Διαχείριση της έντονης ανησυχίας, των κρίσεων πανικού, της σωματικής έντασης και της καθημερινής εξουθένωσης (burnout) με τεκμηριωμένες γνωσιακές και σωματικές τεχνικές.',
   },
   {
     number: '02',
-    title: 'Life Transitions & Adjustment',
+    title: 'Μεταβάσεις Ζωής & Προσαρμογή',
     description:
-      'Supporting you through career shifts, relocations, relationship changes, or major identity milestones.',
+      'Υποστήριξη σε επαγγελματικές αλλαγές, μετακομίσεις, αλλαγές στις σχέσεις ή σημαντικούς σταθμούς προσωπικής ταυτότητας.',
   },
   {
     number: '03',
-    title: 'Depression & Low Mood',
+    title: 'Κατάθλιψη & Πεσιμιστική Διάθεση',
     description:
-      'Finding a compassionate, structured space to unpack emotional heaviness, fatigue, and a loss of motivation.',
+      'Ένας ασφαλής χώρος κατανόησης και δομής για να διερευνήσουμε το συναισθηματικό βάρος, την κόπωση και την απώλεια κινήτρου.',
   },
   {
     number: '04',
-    title: 'Relationship & Interpersonal Dynamics',
+    title: 'Σχέσεις & Διαπροσωπική Δυναμική',
     description:
-      'Exploring communication patterns, boundary setting, attachment styles, and navigating relational conflict.',
+      'Διερεύνηση μοτίβων επικοινωνίας, οριοθέτησης, τύπων δεσμού (attachment styles) και διαχείρισης συγκρούσεων στις σχέσεις.',
   },
   {
     number: '05',
-    title: 'Self-Esteem & Personal Growth',
+    title: 'Αυτοεκτίμηση & Προσωπική Ανάπτυξη',
     description:
-      'Overcoming internal criticism, imposter syndrome, perfectionism, and cultivating a deeper sense of self-worth.',
+      'Αντιμετώπιση της εσωτερικής αυστηρής κριτικής, του συνδρόμου του απατεώνα (imposter syndrome), της τελειομανίας και καλλιέργεια βαθύτερης αίσθησης αυτοαξίας.',
   },
   {
     number: '06',
-    title: 'Grief & Emotional Regulation',
+    title: 'Πένθος & Συναισθηματική Ρύθμιση',
     description:
-      'Processing loss, emotional overwhelm, and learning effective strategies to ground your nervous system.',
+      'Επεξεργασία της απώλειας, της συναισθηματικής υπερφόρτισης και εκμάθηση αποτελεσματικών στρατηγικών γείωσης του νευρικού συστήματος.',
   },
 ];
 
+const SanctuaryEditorialIllustration = () => (
+  <svg
+    viewBox="0 0 360 440"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className="support-image"
+    style={{ background: 'var(--color-bg-secondary, #F4F1EA)' }}
+    aria-hidden="true"
+  >
+    {/* Warm Ambient Sun / Halo positioned in the upper arch */}
+    <circle
+      cx="225"
+      cy="145"
+      r="72"
+      fill="var(--color-bg-primary, #FBF9F5)"
+    />
+
+    {/* Flowing Horizon & Grounding Curves */}
+    <path
+      d="M20 295C105 255 180 315 265 280C305 264 330 248 350 255"
+      stroke="var(--color-accent, #3E4E44)"
+      strokeOpacity="0.45"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+    />
+    <path
+      d="M35 328C125 295 200 340 295 305C320 296 335 288 350 292"
+      stroke="currentColor"
+      strokeOpacity="0.2"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+    />
+
+    {/* Taller Botanical Stem & Leaves filling the vertical arch */}
+    <path
+      d="M168 355C165 275 178 205 212 145"
+      stroke="var(--color-accent, #3E4E44)"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
+    {/* Lower Left Leaf */}
+    <path
+      d="M174 268C138 262 116 240 114 212C142 214 166 234 174 268Z"
+      fill="var(--color-bg-primary, #FBF9F5)"
+      stroke="var(--color-accent, #3E4E44)"
+      strokeWidth="1.65"
+      strokeLinejoin="round"
+    />
+    {/* Upper Right Leaf */}
+    <path
+      d="M188 218C220 210 245 188 250 162C224 165 198 185 188 218Z"
+      fill="var(--color-accent, #3E4E44)"
+      fillOpacity="0.14"
+      stroke="var(--color-accent, #3E4E44)"
+      strokeWidth="1.65"
+      strokeLinejoin="round"
+    />
+    {/* Subtle Lower Accent Leaf */}
+    <path
+      d="M170 308C194 304 212 290 216 272C198 274 180 286 170 308Z"
+      fill="var(--color-bg-primary, #FBF9F5)"
+      stroke="var(--color-accent, #3E4E44)"
+      strokeOpacity="0.65"
+      strokeWidth="1.5"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 export default function AreasOfSupport({
   onBookClick,
-  imageSrc = 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85',
+  imageSrc,
 }: AreasOfSupportProps) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
 
   return (
     <section id="support-areas" className="support-section">
       <div className="support-layout">
-        {/* Left Sticky Column: Heading + Editorial Image */}
+        {/* Left Sticky Column: Heading + Editorial Visual */}
         <div className="support-visual-col">
           <div className="support-header">
-            <span className="support-subtitle">Areas of Focus</span>
+            <span className="support-subtitle">Τομείς Εστίασης</span>
             <h2 className="support-heading">
-              What we can work through together
+              Όσα μπορούμε να δουλέψουμε μαζί
             </h2>
             <p className="support-subtext">
-              Therapy is a collaborative process tailored to your unique lived
-              experience. Here are the primary areas clients bring to our
-              sessions.
+              Η ψυχοθεραπεία είναι μια συνεργατική διαδικασία προσαρμοσμένη
+              στη δική σας μοναδική εμπειρία. Ακολουθούν τα βασικά ζητήματα
+              που φέρνουν οι θεραπευόμενοι στις συνεδρίες μας.
             </p>
           </div>
 
           <figure className="support-image-frame">
-            <img
-              src={imageSrc}
-              alt="Calm, sunlit minimalist therapy space with warm natural textures"
-              className="support-image"
-              loading="lazy"
-            />
+            {imageSrc ? (
+              <img
+                src={imageSrc}
+                alt="Ήρεμη φυσική σύνθεση με ζεστές υφές και απαλό φως"
+                className="support-image"
+                loading="lazy"
+              />
+            ) : (
+              <SanctuaryEditorialIllustration />
+            )}
             <figcaption className="support-image-caption">
-              Evidence-based, compassionate care at your own pace
+              Επιστημονικά τεκμηριωμένη φροντίδα με κατανόηση, στον δικό σας ρυθμό
             </figcaption>
           </figure>
         </div>
@@ -117,7 +190,7 @@ export default function AreasOfSupport({
                         onClick={onBookClick}
                         className="support-item__cta"
                       >
-                        <span>Discuss in a session</span>
+                        <span>Συζητήστε το σε μια συνεδρία</span>
                         <ArrowUpRight size={15} strokeWidth={1.75} />
                       </button>
                     </div>

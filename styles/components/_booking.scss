@@ -4,67 +4,144 @@
 .booking-modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba($color-text-main, 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba($color-text-main, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
   padding: 1.5rem;
-  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: bookingFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @media (max-width: 640px) {
+    padding: 0.75rem;
+  }
 }
 
 .booking-modal-container {
   position: relative;
   width: 100%;
-  max-width: 48rem;
-  height: 85vh;
-  background-color: $color-surface;
+  max-width: 52rem;
+  height: 86vh;
+  max-height: 54rem;
+  background-color: $color-bg-primary;
   border-radius: 1.5rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  border: 1px solid $color-border;
+  box-shadow: 0 28px 65px -15px rgba(20, 27, 24, 0.28);
+  border: 1px solid rgba($color-border, 0.95);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: bookingScaleUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @media (max-width: 640px) {
+    height: 92vh;
+    border-radius: 1.25rem;
+  }
+}
+
+.booking-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.5rem;
+  background-color: $color-surface;
+  border-bottom: 1px solid rgba($color-border, 0.85);
+  flex-shrink: 0;
+
+  @media (max-width: 640px) {
+    padding: 0.95rem 1.15rem;
+  }
+}
+
+.booking-modal-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-right: 0.5rem;
+
+  .booking-modal-eyebrow {
+    font-family: $font-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: $color-text-main;
+    line-height: 1.2;
+  }
+
+  .booking-modal-privacy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: $font-sans;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: $color-text-muted;
+
+    svg {
+      color: $color-accent;
+      flex-shrink: 0;
+    }
+  }
 }
 
 .booking-modal-close {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
   background-color: $color-bg-secondary;
-  border: none;
+  border: 1px solid rgba($color-border, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
   color: $color-text-main;
   cursor: pointer;
-  z-index: 10;
-  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+  transition: $transition-smooth;
 
   &:hover {
-    background-color: darken($color-bg-secondary, 6%);
+    background-color: $color-text-main;
+    color: $color-bg-primary;
+    border-color: $color-text-main;
   }
 }
 
 .booking-modal-content {
   flex: 1;
   width: 100%;
-  height: 100%;
-  overflow-y: auto;
+  min-height: 0;
+  overflow: hidden;
+  background-color: $color-bg-primary;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.booking-modal-footer-notice {
+  padding: 0.75rem 1.5rem;
+  background-color: rgba($color-bg-secondary, 0.75);
+  border-top: 1px solid rgba($color-border, 0.85);
+  font-family: $font-sans;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: $color-accent;
+  text-align: center;
+  flex-shrink: 0;
 }
 
-@keyframes scaleUp {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes bookingFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bookingScaleUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

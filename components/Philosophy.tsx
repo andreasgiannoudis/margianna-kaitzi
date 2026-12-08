@@ -9,12 +9,12 @@ export default function Philosophy() {
       <div className="philosophy-container">
         {/* Editorial Header & Quote */}
         <div className="philosophy-header">
-          <span className="philosophy-subtitle">Clinical Philosophy</span>
+          <span className="philosophy-subtitle">Κλινική Φιλοσοφία</span>
           <h2 className="philosophy-heading">
-            A sanctuary for self-discovery, grounded in evidence.
+            Ένα καταφύγιο αυτογνωσίας, θεμελιωμένο στην επιστημονική τεκμηρίωση.
           </h2>
           <blockquote className="philosophy-quote">
-            &ldquo;Psychotherapy is not about fixing what is broken, but about creating the quiet space required to understand your own story.&rdquo;
+            &laquo;Η ψυχοθεραπεία δεν αφορά το να &ldquo;διορθώσουμε&rdquo; ό,τι έσπασε, αλλά το να δημιουργήσουμε τον ήσυχο χώρο που χρειάζεται για να κατανοήσετε τη δική σας ιστορία.&raquo;
           </blockquote>
         </div>
 
@@ -24,9 +24,9 @@ export default function Philosophy() {
             <div className="pillar-icon">
               <Compass size={20} />
             </div>
-            <h3 className="pillar-title">Evidence-Based Practice</h3>
+            <h3 className="pillar-title">Τεκμηριωμένη Πρακτική</h3>
             <p className="pillar-text">
-              Utilizing clinically proven modalities such as Cognitive Behavioral Therapy (CBT) and psychodynamic frameworks, tailored specifically to your cognitive patterns.
+              Αξιοποίηση κλινικά αποδεδειγμένων προσεγγίσεων, όπως η Γνωσιακή-Συμπεριφορική Θεραπεία (CBT) και ψυχοδυναμικά πλαίσια, προσαρμοσμένα στα δικά σας νοητικά μοτίβα.
             </p>
           </div>
 
@@ -34,9 +34,9 @@ export default function Philosophy() {
             <div className="pillar-icon">
               <HeartHandshake size={20} />
             </div>
-            <h3 className="pillar-title">Collaborative Partnership</h3>
+            <h3 className="pillar-title">Συνεργατική Σχέση</h3>
             <p className="pillar-text">
-              Your lived experience guides our work. Sessions are structured as a safe, non-judgmental dialogue where your pace and autonomy are deeply respected.
+              Η δική σας βιωματική εμπειρία καθοδηγεί το έργο μας. Οι συνεδρίες δομούνται ως ένας ασφαλής, χωρίς επικρίσεις διάλογος, όπου ο ρυθμός και η αυτονομία σας γίνονται βαθιά σεβαστά.
             </p>
           </div>
 
@@ -44,9 +44,9 @@ export default function Philosophy() {
             <div className="pillar-icon">
               <Sparkles size={20} />
             </div>
-            <h3 className="pillar-title">Sustainable Growth</h3>
+            <h3 className="pillar-title">Βιώσιμη Ανάπτυξη</h3>
             <p className="pillar-text">
-              Moving beyond symptom management to cultivate deep emotional resilience, authentic self-compassion, and lasting tools for life&apos;s transitions.
+              Πέρα από τη διαχείριση των συμπτωμάτων, καλλιεργούμε βαθιά συναισθηματική ανθεκτικότητα, αυθεντική συμπόνια προς τον εαυτό και ουσιαστικά εργαλεία για τις μεταβάσεις της ζωής.
             </p>
           </div>
         </div>

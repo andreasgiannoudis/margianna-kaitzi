@@ -22,24 +22,24 @@ interface ProcessProps {
 const steps = [
   {
     number: '01',
-    title: 'Schedule Your Time',
+    title: 'Επιλέξτε την Ώρα σας',
     description:
-      'Select an available time slot that fits your schedule via our secure calendar. Timezones convert automatically.',
-    meta: '50 min · Initial or ongoing session',
+      'Επιλέξτε μια διαθέσιμη ημέρα και ώρα που εξυπηρετεί το πρόγραμμά σας μέσω του ασφαλούς ημερολογίου μας. Οι ζώνες ώρας προσαρμόζονται αυτόματα.',
+    meta: '50 λεπτά · Αρχική ή τακτική συνεδρία',
   },
   {
     number: '02',
-    title: 'Confidential Intake',
+    title: 'Εχέμυθη Λήψη Ιστορικού',
     description:
-      'Complete a brief, encrypted intake form before your session to share your goals and what you wish to focus on.',
-    meta: 'End-to-end encrypted · ~5 mins',
+      'Συμπληρώστε ένα σύντομο, κρυπτογραφημένο ερωτηματολόγιο πριν από τη συνεδρία, ώστε να μοιραστείτε τους στόχους και όσα θα θέλατε να εστιάσουμε.',
+    meta: 'Κρυπτογράφηση από άκρο σε άκρο · ~5 λεπτά',
   },
   {
     number: '03',
-    title: 'Begin Your Session',
+    title: 'Ξεκινήστε τη Συνεδρία σας',
     description:
-      'Join your private, encrypted HD video room from the comfort of your chosen sanctuary with a single click.',
-    meta: 'No downloads · Private browser link',
+      'Συνδεθείτε στην ιδιωτική, κρυπτογραφημένη αίθουσα βιντεοκλήσης υψηλής ευκρίνειας από την άνεση του δικού σας χώρου με ένα μόνο κλικ.',
+    meta: 'Χωρίς λήψεις · Ιδιωτικός σύνδεσμος περιηγητή',
   },
 ];
 
@@ -90,7 +90,7 @@ export default function Process({ onBookClick }: ProcessProps) {
         </div>
         <div className="preview-badge">
           <Lock size={12} />
-          <span>Encrypted Client Portal</span>
+          <span>Κρυπτογραφημένη Πύλη Θεραπευόμενου</span>
         </div>
       </div>
 
@@ -99,17 +99,17 @@ export default function Process({ onBookClick }: ProcessProps) {
         <div className="preview-body">
           <div className="preview-header-row preview-animate">
             <div>
-              <span className="preview-eyebrow">Step 01 · Booking</span>
-              <h4 className="preview-title">Individual Psychotherapy</h4>
+              <span className="preview-eyebrow">Βήμα 01 · Κράτηση</span>
+              <h4 className="preview-title">Ατομική Ψυχοθεραπεία</h4>
             </div>
             <span className="preview-pill">
-              <Clock size={13} /> 50 min
+              <Clock size={13} /> 50 λεπτά
             </span>
           </div>
 
           <div className="preview-timezone preview-animate">
             <Globe size={14} />
-            <span>Europe / Athens (EET) · Auto-detected</span>
+            <span>Ευρώπη / Αθήνα (EET) · Αυτόματος εντοπισμός</span>
           </div>
 
           <div className="preview-slots-grid preview-animate">
@@ -123,21 +123,21 @@ export default function Process({ onBookClick }: ProcessProps) {
                 }`}
               >
                 <Calendar size={14} />
-                <span>Thu · {slot}</span>
+                <span>Πέμ · {slot}</span>
               </button>
             ))}
           </div>
 
           <div className="preview-footer-bar preview-animate">
             <span className="preview-footer-note">
-              Free rescheduling up to 24h prior
+              Δωρεάν αλλαγή ώρας έως και 24 ώρες νωρίτερα
             </span>
             <button
               type="button"
               onClick={onBookClick}
               className="preview-inline-btn"
             >
-              <span>Continue with {selectedSlot}</span>
+              <span>Συνέχεια στις {selectedSlot}</span>
               <ArrowRight size={14} />
             </button>
           </div>
@@ -149,8 +149,8 @@ export default function Process({ onBookClick }: ProcessProps) {
         <div className="preview-body">
           <div className="preview-header-row preview-animate">
             <div>
-              <span className="preview-eyebrow">Step 02 · Pre-Session</span>
-              <h4 className="preview-title">Confidential Reflection</h4>
+              <span className="preview-eyebrow">Βήμα 02 · Προετοιμασία</span>
+              <h4 className="preview-title">Εχέμυθος Αναστοχασμός</h4>
             </div>
             <span className="preview-pill">
               <ShieldCheck size={13} /> GDPR &amp; HIPAA
@@ -160,11 +160,11 @@ export default function Process({ onBookClick }: ProcessProps) {
           <div className="preview-form-mock preview-animate">
             <div className="preview-field">
               <span className="preview-field__label">
-                What brings you to therapy at this moment?
+                Τι σας φέρνει στην ψυχοθεραπεία αυτή τη στιγμή;
               </span>
               <div className="preview-field__box">
-                “Navigating a recent career transition and looking for grounded
-                tools to manage daily anxiety...”
+                «Διανύω μια πρόσφατη επαγγελματική μετάβαση και αναζητώ
+                ουσιαστικά εργαλεία για να διαχειριστώ το καθημερινό άγχος...»
               </div>
             </div>
 
@@ -173,27 +173,27 @@ export default function Process({ onBookClick }: ProcessProps) {
                 <span className="preview-check-icon">
                   <Check size={12} />
                 </span>
-                <span>Zero third-party analytics or tracking</span>
+                <span>Καμία παρακολούθηση ή ανάλυση από τρίτους</span>
               </div>
               <div className="preview-check-item">
                 <span className="preview-check-icon">
                   <Check size={12} />
                 </span>
-                <span>Reviewed privately prior to our session</span>
+                <span>Εξετάζεται ιδιωτικά πριν από τη συνεδρία μας</span>
               </div>
             </div>
           </div>
 
           <div className="preview-footer-bar preview-animate">
             <span className="preview-footer-note">
-              Takes less than 5 minutes
+              Διαρκεί λιγότερο από 5 λεπτά
             </span>
             <button
               type="button"
               onClick={onBookClick}
               className="preview-inline-btn"
             >
-              <span>Book &amp; Access Form</span>
+              <span>Κράτηση &amp; Πρόσβαση στη Φόρμα</span>
               <ArrowRight size={14} />
             </button>
           </div>
@@ -205,43 +205,43 @@ export default function Process({ onBookClick }: ProcessProps) {
         <div className="preview-body">
           <div className="preview-header-row preview-animate">
             <div>
-              <span className="preview-eyebrow">Step 03 · Live Session</span>
-              <h4 className="preview-title">Private Consultation Room</h4>
+              <span className="preview-eyebrow">Βήμα 03 · Ζωντανή Συνεδρία</span>
+              <h4 className="preview-title">Ιδιωτική Αίθουσα Συνεδρίας</h4>
             </div>
             <span className="preview-pill is-live">
-              <span className="live-dot" /> End-to-End Encrypted
+              <span className="live-dot" /> Κρυπτογράφηση E2E
             </span>
           </div>
 
           <div className="preview-video-room preview-animate">
             <div className="preview-video-ring">
-              <div className="preview-video-avatar">MK</div>
+              <div className="preview-video-avatar">ΜΚ</div>
             </div>
-            <p className="preview-video-name">Dr. Maria-Ioanna Kaitzi</p>
+            <p className="preview-video-name">Δρ. Μαρία-Ιωάννα Καϊτζή</p>
             <p className="preview-video-status">
-              Your private room is ready · HD Encrypted Stream
+              Η ιδιωτική σας αίθουσα είναι έτοιμη · Κρυπτογραφημένη ροή HD
             </p>
 
             <div className="preview-video-controls">
               <span className="control-pill">
-                <Mic size={14} /> Audio Ready
+                <Mic size={14} /> Ήχος Έτοιμος
               </span>
               <span className="control-pill">
-                <Video size={14} /> HD Video
+                <Video size={14} /> Βίντεο HD
               </span>
             </div>
           </div>
 
           <div className="preview-footer-bar preview-animate">
             <span className="preview-footer-note">
-              Works directly in your browser
+              Λειτουργεί απευθείας στον περιηγητή σας
             </span>
             <button
               type="button"
               onClick={onBookClick}
               className="preview-inline-btn"
             >
-              <span>Schedule First Session</span>
+              <span>Προγραμματισμός Πρώτης Συνεδρίας</span>
               <ArrowRight size={14} />
             </button>
           </div>
@@ -255,11 +255,11 @@ export default function Process({ onBookClick }: ProcessProps) {
       <div className="process-container">
         {/* Section Header */}
         <div className="process-header">
-          <span className="process-subtitle">The Client Journey</span>
-          <h2 className="process-heading">How getting started works</h2>
+          <span className="process-subtitle">Η Διαδρομή του Θεραπευόμενου</span>
+          <h2 className="process-heading">Πώς ξεκινάμε μαζί</h2>
           <p className="process-subtext">
-            A seamless, transparent pathway designed to ensure your privacy and
-            comfort from the very first click.
+            Μια απλή, διαφανής διαδικασία σχεδιασμένη ώστε να διασφαλίζει την
+            ιδιωτικότητα και την άνεσή σας από το πρώτο κιόλας κλικ.
           </p>
         </div>
 
@@ -269,7 +269,7 @@ export default function Process({ onBookClick }: ProcessProps) {
           <div
             className="process-steps"
             role="tablist"
-            aria-label="Client journey steps"
+            aria-label="Βήματα διαδικασίας συνεδρίας"
           >
             {steps.map((step, index) => {
               const isActive = activeStep === index;
@@ -341,7 +341,7 @@ export default function Process({ onBookClick }: ProcessProps) {
         {/* Bottom Primary CTA */}
         <div className="process-cta-wrapper">
           <button onClick={onBookClick} className="btn-primary">
-            Schedule Your First Consultation
+            Προγραμματίστε την Πρώτη σας Συνεδρία
           </button>
         </div>
       </div>

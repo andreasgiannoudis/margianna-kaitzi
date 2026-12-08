@@ -83,33 +83,33 @@ export default function Header({ onBookClick }: HeaderProps) {
 
   return (
     <header ref={headerRef} className="nav-wrapper">
-      <nav className="nav-header" aria-label="Primary Navigation">
+      <nav className="nav-header" aria-label="Κύρια πλοήγηση">
         <a href="#" className="nav-logo nav-stagger">
-          Dr. Maria-Ioanna Kaitzi
+          Δρ. Μαρία-Ιωάννα Καϊτζή
         </a>
 
         <div className="nav-links">
           <a href="#about" className="nav-link nav-stagger">
-            About
+            Σχετικά
           </a>
           <a href="#services" className="nav-link nav-stagger">
-            Services
+            Υπηρεσίες
           </a>
           <a href="#privacy" className="nav-link nav-stagger">
-            Confidentiality
+            Εχεμύθεια
           </a>
           <button
             onClick={onBookClick}
             className="btn-primary-small nav-stagger"
           >
-            Book Consultation
+            Κλείστε Συνεδρία
           </button>
         </div>
 
         <button
           className="mobile-menu-toggle nav-stagger"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle mobile menu"
+          aria-label="Εναλλαγή μενού πλοήγησης"
           aria-expanded={isMobileMenuOpen}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -127,21 +127,21 @@ export default function Header({ onBookClick }: HeaderProps) {
             className="mobile-nav-link mobile-stagger"
             onClick={handleNavClick}
           >
-            About
+            Σχετικά
           </a>
           <a
             href="#services"
             className="mobile-nav-link mobile-stagger"
             onClick={handleNavClick}
           >
-            Services
+            Υπηρεσίες
           </a>
           <a
             href="#privacy"
             className="mobile-nav-link mobile-stagger"
             onClick={handleNavClick}
           >
-            Confidentiality
+            Εχεμύθεια
           </a>
           <button
             onClick={() => {
@@ -150,7 +150,7 @@ export default function Header({ onBookClick }: HeaderProps) {
             }}
             className="btn-primary-small mobile-btn mobile-stagger"
           >
-            Book Consultation
+            Κλείστε Συνεδρία
           </button>
         </div>
       )}

@@ -61,9 +61,9 @@ export default function Footer({ onBookClick }: FooterProps) {
         {/* Top Editorial CTA Band */}
         <div className="footer-cta-band footer-stagger">
           <div className="footer-cta-copy">
-            <span className="footer-eyebrow">Begin At Your Pace</span>
+            <span className="footer-eyebrow">Ξεκινήστε στον δικό σας ρυθμό</span>
             <h2 className="footer-cta-heading">
-              A quiet, dedicated space for clarity and care.
+              Ένας ήσυχος, αφιερωμένος χώρος για διαύγεια και φροντίδα.
             </h2>
           </div>
 
@@ -72,7 +72,7 @@ export default function Footer({ onBookClick }: FooterProps) {
             onClick={onBookClick}
             className="btn-primary footer-cta-btn"
           >
-            <span>Book Consultation</span>
+            <span>Κλείστε Συνεδρία</span>
             <ArrowUpRight size={16} strokeWidth={1.75} />
           </button>
         </div>
@@ -82,40 +82,41 @@ export default function Footer({ onBookClick }: FooterProps) {
           {/* Brand & Confidentiality Note */}
           <div className="footer-brand-col footer-stagger">
             <a href="#" className="footer-logo">
-              Dr. Maria-Ioanna Kaitzi
+              Δρ. Μαρία-Ιωάννα Καϊτζή
             </a>
             <p className="footer-bio">
-              Clinical Psychologist offering thoughtful, evidence-based online
-              psychotherapy in a calm and confidential setting.
+              Κλινική Ψυχολόγος που προσφέρει ουσιαστική, επιστημονικά
+              τεκμηριωμένη διαδικτυακή ψυχοθεραπεία σε ένα ήρεμο και απόλυτα
+              εχέμυθο περιβάλλον.
             </p>
             <div className="footer-privacy-pill">
               <Lock size={13} />
-              <span>GDPR-aligned &amp; encrypted client care</span>
+              <span>Συμμόρφωση με τον GDPR &amp; κρυπτογραφημένη φροντίδα</span>
             </div>
           </div>
 
           {/* Navigation Links */}
           <div className="footer-col footer-stagger">
-            <h3 className="footer-col__title">Practice</h3>
+            <h3 className="footer-col__title">Ιατρείο</h3>
             <ul className="footer-links">
               <li>
                 <a href="#about" className="footer-link">
-                  About
+                  Σχετικά
                 </a>
               </li>
               <li>
                 <a href="#services" className="footer-link">
-                  Services
+                  Υπηρεσίες
                 </a>
               </li>
               <li>
                 <a href="#support-areas" className="footer-link">
-                  Areas of Focus
+                  Τομείς Εστίασης
                 </a>
               </li>
               <li>
                 <a href="#process" className="footer-link">
-                  How It Works
+                  Πώς Λειτουργεί
                 </a>
               </li>
             </ul>
@@ -123,7 +124,7 @@ export default function Footer({ onBookClick }: FooterProps) {
 
           {/* Client Info & Booking */}
           <div className="footer-col footer-stagger">
-            <h3 className="footer-col__title">Sessions</h3>
+            <h3 className="footer-col__title">Συνεδρίες</h3>
             <ul className="footer-links">
               <li>
                 <button
@@ -131,17 +132,17 @@ export default function Footer({ onBookClick }: FooterProps) {
                   onClick={onBookClick}
                   className="footer-link footer-link--btn"
                 >
-                  Schedule Consultation
+                  Προγραμματισμός Συνεδρίας
                 </button>
               </li>
               <li>
                 <a href="#process" className="footer-link">
-                  Confidential Intake
+                  Εχέμυθη Λήψη Ιστορικού
                 </a>
               </li>
               <li>
                 <a href="#privacy" className="footer-link">
-                  Privacy &amp; Standards
+                  Απόρρητο &amp; Πρότυπα
                 </a>
               </li>
             </ul>
@@ -149,11 +150,12 @@ export default function Footer({ onBookClick }: FooterProps) {
 
           {/* Urgent Support Note */}
           <div className="footer-col footer-support-col footer-stagger">
-            <h3 className="footer-col__title">Urgent Support</h3>
+            <h3 className="footer-col__title">Επείγουσα Υποστήριξη</h3>
             <p className="footer-support-text">
-              Online psychotherapy is not an emergency service. If you or
-              someone you know is in immediate distress, please contact local
-              emergency services or a crisis helpline in your area.
+              Η διαδικτυακή ψυχοθεραπεία δεν αποτελεί υπηρεσία έκτακτης ανάγκης.
+              Εάν εσείς ή κάποιο οικείο σας πρόσωπο βρίσκεστε σε άμεση ψυχική
+              δυσκολία, επικοινωνήστε με τις τοπικές υπηρεσίες έκτακτης ανάγκης
+              ή μια γραμμή ψυχολογικής βοήθειας στην περιοχή σας.
             </p>
           </div>
         </div>
@@ -162,13 +164,13 @@ export default function Footer({ onBookClick }: FooterProps) {
         <div className="footer-bottom footer-stagger">
           <div className="footer-bottom__left">
             <p className="footer-copyright">
-              © {currentYear} Dr. Maria-Ioanna Kaitzi. All rights reserved.
+              © {currentYear} Δρ. Μαρία-Ιωάννα Καϊτζή. All rights reserved.
             </p>
             <span className="footer-divider" aria-hidden="true">
               ·
             </span>
             <p className="footer-credit">
-              Developed by{' '}
+              By{' '}
               <a
                 href="https://andreasdigitalsolutions.com/"
                 target="_blank"
@@ -184,9 +186,9 @@ export default function Footer({ onBookClick }: FooterProps) {
             type="button"
             onClick={scrollToTop}
             className="footer-back-to-top"
-            aria-label="Back to top"
+            aria-label="Επιστροφή στην κορυφή"
           >
-            <span>Back to top</span>
+            <span>Επιστροφή στην κορυφή</span>
             <span className="footer-back-to-top__icon" aria-hidden="true">
               <ArrowUp size={14} />
             </span>

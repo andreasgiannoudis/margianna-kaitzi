@@ -213,24 +213,24 @@ const ConfidentialityIllustration = () => (
 export default function Services({ onBookClick }: ServicesProps) {
   const services = [
     {
-      title: 'Online Psychotherapy',
+      title: 'Διαδικτυακή Ψυχοθεραπεία',
       description:
-        'Individual sessions tailored to navigate anxiety, life transitions, and emotional wellbeing through secure, HD video.',
-      cta: 'Learn More',
+        'Ατομικές συνεδρίες προσαρμοσμένες στη διαχείριση του άγχους, τις μεταβατικές φάσεις ζωής και τη συναισθηματική ευεξία, μέσω ασφαλούς βιντεοκλήσης υψηλής ευκρίνειας.',
+      cta: 'Μάθετε περισσότερα',
       Illustration: PsychotherapyIllustration,
     },
     {
-      title: 'Flexible Scheduling',
+      title: 'Ευέλικτος Προγραμματισμός',
       description:
-        'Seamless calendar booking with automated timezone conversion, easy rescheduling, and automated reminders.',
-      cta: 'Book Session',
+        'Άμεση κράτηση ραντεβού με αυτόματη προσαρμογή ζώνης ώρας, εύκολη αλλαγή ώρας και αυτόματες υπενθυμίσεις.',
+      cta: 'Κλείστε συνεδρία',
       Illustration: SchedulingIllustration,
     },
     {
-      title: 'Strict Confidentiality',
+      title: 'Απόλυτη Εχεμύθεια',
       description:
-        'Complete privacy protection adhering to strict medical-grade data standards and secure encrypted storage.',
-      cta: 'Our Standards',
+        'Πλήρης προστασία προσωπικών δεδομένων με αυστηρά ιατρικά πρότυπα ασφάλειας και κρυπτογραφημένη αποθήκευση.',
+      cta: 'Τα πρότυπά μας',
       Illustration: ConfidentialityIllustration,
     },
   ];
@@ -258,9 +258,9 @@ export default function Services({ onBookClick }: ServicesProps) {
       </svg>
 
       <div className="services-header-wrapper">
-        <span className="services-subtitle">Clinical Specializations</span>
+        <span className="services-subtitle">Κλινικές Εξειδικεύσεις</span>
         <h2 className="services-heading">
-          Tailored psychological support for your journey
+          Εξατομικευμένη ψυχολογική υποστήριξη για τη διαδρομή σας
         </h2>
       </div>
 
