@@ -1,55 +1,63 @@
 'use client';
 
 import React from 'react';
-import { Sparkles, Compass, HeartHandshake } from 'lucide-react';
+
+interface Pillar {
+  index: string;
+  title: string;
+  description: string;
+}
+
+const PILLARS: Pillar[] = [
+  {
+    index: '01',
+    title: 'Τεκμηριωμένη πρακτική',
+    description:
+      'Εφαρμόζω προσεγγίσεις με κλινική τεκμηρίωση, όπως τη Γνωσιακή-Συμπεριφορική Θεραπεία (CBT) και ψυχοδυναμικά πλαίσια, προσαρμοσμένες στον τρόπο που σκέφτεστε και λειτουργείτε.',
+  },
+  {
+    index: '02',
+    title: 'Συνεργατική σχέση',
+    description:
+      'Η δική σας εμπειρία ορίζει την κατεύθυνση της δουλειάς μας. Προχωράμε με σεβασμό στον ρυθμό και τα όριά σας, σε ένα περιβάλλον χωρίς κριτική.',
+  },
+  {
+    index: '03',
+    title: 'Ουσιαστική αλλαγή',
+    description:
+      'Πέρα από την ανακούφιση των συμπτωμάτων, χτίζουμε πρακτική ανθεκτικότητα και καθαρότερη κατανόηση του εαυτού σας σε περιόδους μετάβασης.',
+  },
+];
 
 export default function Philosophy() {
   return (
-    <section id="about" className="philosophy-section">
+    <section id="about" className="philosophy-section" aria-labelledby="philosophy-heading">
       <div className="philosophy-container">
-        {/* Editorial Header & Quote */}
-        <div className="philosophy-header">
-          <span className="philosophy-subtitle">Κλινική Φιλοσοφία</span>
-          <h2 className="philosophy-heading">
-            Ένα καταφύγιο αυτογνωσίας, θεμελιωμένο στην επιστημονική τεκμηρίωση.
+        <div className="philosophy-lead">
+          <span className="philosophy-eyebrow">Φιλοσοφία</span>
+          <h2 id="philosophy-heading" className="philosophy-heading">
+            Δουλεύουμε με όσα συμβαίνουν τώρα, και με όσα έφεραν το βάρος τους ως εδώ.
           </h2>
-          <blockquote className="philosophy-quote">
-            &laquo;Η ψυχοθεραπεία δεν αφορά το να &ldquo;διορθώσουμε&rdquo; ό,τι έσπασε, αλλά το να δημιουργήσουμε τον ήσυχο χώρο που χρειάζεται για να κατανοήσετε τη δική σας ιστορία.&raquo;
-          </blockquote>
+          <p className="philosophy-summary">
+            Η ψυχοθεραπεία δεν είναι «επισκευή» ούτε έτοιμες απαντήσεις. Είναι ένας σταθερός,
+            προστατευμένος χώρος για να ξεχωρίσετε τι σας ανήκει, τι έχετε μάθει να αντέχετε και τι
+            χρειάζεται να αλλάξει.
+          </p>
         </div>
 
-        {/* Three Pillars Grid */}
-        <div className="philosophy-pillars-grid">
-          <div className="pillar-card">
-            <div className="pillar-icon">
-              <Compass size={20} />
-            </div>
-            <h3 className="pillar-title">Τεκμηριωμένη Πρακτική</h3>
-            <p className="pillar-text">
-              Αξιοποίηση κλινικά αποδεδειγμένων προσεγγίσεων, όπως η Γνωσιακή-Συμπεριφορική Θεραπεία (CBT) και ψυχοδυναμικά πλαίσια, προσαρμοσμένα στα δικά σας νοητικά μοτίβα.
-            </p>
-          </div>
-
-          <div className="pillar-card">
-            <div className="pillar-icon">
-              <HeartHandshake size={20} />
-            </div>
-            <h3 className="pillar-title">Συνεργατική Σχέση</h3>
-            <p className="pillar-text">
-              Η δική σας βιωματική εμπειρία καθοδηγεί το έργο μας. Οι συνεδρίες δομούνται ως ένας ασφαλής, χωρίς επικρίσεις διάλογος, όπου ο ρυθμός και η αυτονομία σας γίνονται βαθιά σεβαστά.
-            </p>
-          </div>
-
-          <div className="pillar-card">
-            <div className="pillar-icon">
-              <Sparkles size={20} />
-            </div>
-            <h3 className="pillar-title">Βιώσιμη Ανάπτυξη</h3>
-            <p className="pillar-text">
-              Πέρα από τη διαχείριση των συμπτωμάτων, καλλιεργούμε βαθιά συναισθηματική ανθεκτικότητα, αυθεντική συμπόνια προς τον εαυτό και ουσιαστικά εργαλεία για τις μεταβάσεις της ζωής.
-            </p>
-          </div>
-        </div>
+        <ol className="philosophy-pillars">
+          {PILLARS.map((pillar) => (
+            <li key={pillar.index} className="philosophy-pillar">
+              <span className="pillar-index" aria-hidden="true">
+                {pillar.index}
+              </span>
+              <div className="pillar-content">
+                <h3 className="pillar-title">{pillar.title}</h3>
+                <p className="pillar-description">{pillar.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

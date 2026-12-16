@@ -15,24 +15,24 @@ export default function Hero({ onBookClick }: HeroProps) {
         <div className="hero-content">
           <div className="hero-badge">
             <ShieldCheck size={15} className="text-accent" />
-            <span>Ιδιωτικό Κλινικό Ιατρείο &bull; Διαδικτυακά &amp; Με Εχεμύθεια</span>
+            <span>Διαδικτυακή Ψυχοθεραπεία &bull; Απόλυτη Εχεμύθεια</span>
           </div>
 
           <h1 className="hero-title">
-            Καταφύγιο για τον νου, με κλινική ακρίβεια και επιστημονική βάση.
+            Ένας ασφαλής χώρος για να ακουστείτε, να κατανοήσετε και να προχωρήσετε.
           </h1>
 
           <p className="hero-description">
-            Εξατομικευμένη, επιστημονικά τεκμηριωμένη διαδικτυακή ψυχοθεραπεία σε ένα κλίμα απόλυτης εχεμύθειας, βαθιάς ενσυναίσθησης και ήρεμου αναστοχασμού.
+            Ατομική διαδικτυακή ψυχοθεραπεία με επιστημονική συνέπεια, σεβασμό στον δικό σας ρυθμό και ουσιαστική ανθρώπινη παρουσία.
           </p>
 
           <div className="hero-actions">
             <button onClick={onBookClick} className="btn-primary">
-              <span>Αίτημα Συνεδρίας</span>
+              <span>Κλείστε Συνεδρία</span>
               <ArrowUpRight size={16} />
             </button>
             <a href="#about" className="btn-secondary">
-              Η Φιλοσοφία Μας
+              Η Προσέγγισή Μου
             </a>
           </div>
         </div>
@@ -40,7 +40,7 @@ export default function Hero({ onBookClick }: HeroProps) {
         <div className="hero-portrait-wrapper">
           <div className="portrait-frame">
             <Image
-              src="/portrait.jpg"
+              src="/portrait.jpeg"
               alt="Πορτρέτο Κλινικής Ψυχολόγου"
               fill
               priority
@@ -51,7 +51,7 @@ export default function Hero({ onBookClick }: HeroProps) {
           </div>
           <div className="portrait-backdrop"></div>
           <div className="portrait-floating-badge">
-            <span className="badge-title">Πιστοποιημένη &amp; Εγγεγραμμένη</span>
+            <span className="badge-title">Πιστοποιημένη Κλινική Ψυχολόγος</span>
             <span className="badge-sub">Ευρωπαϊκά &amp; Διεθνή Πρότυπα</span>
           </div>
         </div>
