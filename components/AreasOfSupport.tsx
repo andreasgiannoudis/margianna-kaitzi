@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 
 interface AreasOfSupportProps {
@@ -47,12 +47,12 @@ const helpAreas = [
   },
 ];
 
-const SanctuaryEditorialIllustration = () => (
+const SanctuaryEditorialIllustration = ({ isInView }: { isInView: boolean }) => (
   <svg
     viewBox="0 0 360 440"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className="support-image"
+    className={`support-image sanctuary-svg ${isInView ? 'is-in-view' : ''}`}
     style={{ background: 'var(--color-bg-secondary, #F4F1EA)' }}
     aria-hidden="true"
   >
@@ -62,6 +62,7 @@ const SanctuaryEditorialIllustration = () => (
       cy="145"
       r="72"
       fill="var(--color-bg-primary, #FBF9F5)"
+      className="sanctuary-halo"
     />
 
     {/* Flowing Horizon & Grounding Curves */}
@@ -71,6 +72,8 @@ const SanctuaryEditorialIllustration = () => (
       strokeOpacity="0.45"
       strokeWidth="1.6"
       strokeLinecap="round"
+      pathLength={100}
+      className="sanctuary-stroke sanctuary-horizon-primary"
     />
     <path
       d="M35 328C125 295 200 340 295 305C320 296 335 288 350 292"
@@ -78,6 +81,8 @@ const SanctuaryEditorialIllustration = () => (
       strokeOpacity="0.2"
       strokeWidth="1.4"
       strokeLinecap="round"
+      pathLength={100}
+      className="sanctuary-stroke sanctuary-horizon-secondary"
     />
 
     {/* Taller Botanical Stem & Leaves filling the vertical arch */}
@@ -86,6 +91,8 @@ const SanctuaryEditorialIllustration = () => (
       stroke="var(--color-accent, #3E4E44)"
       strokeWidth="1.8"
       strokeLinecap="round"
+      pathLength={100}
+      className="sanctuary-stroke sanctuary-stem"
     />
     {/* Lower Left Leaf */}
     <path
@@ -94,6 +101,8 @@ const SanctuaryEditorialIllustration = () => (
       stroke="var(--color-accent, #3E4E44)"
       strokeWidth="1.65"
       strokeLinejoin="round"
+      pathLength={100}
+      className="sanctuary-leaf sanctuary-leaf--left"
     />
     {/* Upper Right Leaf */}
     <path
@@ -103,6 +112,8 @@ const SanctuaryEditorialIllustration = () => (
       stroke="var(--color-accent, #3E4E44)"
       strokeWidth="1.65"
       strokeLinejoin="round"
+      pathLength={100}
+      className="sanctuary-leaf sanctuary-leaf--right"
     />
     {/* Subtle Lower Accent Leaf */}
     <path
@@ -112,6 +123,8 @@ const SanctuaryEditorialIllustration = () => (
       strokeOpacity="0.65"
       strokeWidth="1.5"
       strokeLinejoin="round"
+      pathLength={100}
+      className="sanctuary-leaf sanctuary-leaf--accent"
     />
   </svg>
 );
@@ -121,6 +134,32 @@ export default function AreasOfSupport({
   imageSrc,
 }: AreasOfSupportProps) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [isSvgInView, setIsSvgInView] = useState<boolean>(false);
+  const visualRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (imageSrc || isSvgInView) return;
+    const node = visualRef.current;
+    if (!node) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsSvgInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsSvgInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [imageSrc, isSvgInView]);
 
   return (
     <section id="support-areas" className="support-section">
@@ -139,7 +178,7 @@ export default function AreasOfSupport({
             </p>
           </div>
 
-          <figure className="support-image-frame">
+          <figure ref={visualRef} className="support-image-frame">
             {imageSrc ? (
               <img
                 src={imageSrc}
@@ -148,7 +187,7 @@ export default function AreasOfSupport({
                 loading="lazy"
               />
             ) : (
-              <SanctuaryEditorialIllustration />
+              <SanctuaryEditorialIllustration isInView={isSvgInView} />
             )}
             <figcaption className="support-image-caption">
               Επιστημονικά τεκμηριωμένη φροντίδα με κατανόηση, στον δικό σας ρυθμό

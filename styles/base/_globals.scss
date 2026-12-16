@@ -1,0 +1,18 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+:root {
+  --color-bg-primary: #FBF9F5;
+  --color-bg-secondary: #F4F1EA;
+  --color-surface: #FFFFFF;
+  --color-text-main: #1C201E;
+  --color-text-muted: #5C635E;
+  --color-accent: #3E4E44;
+  --color-border: #DDD7CC;
+}
+
+body{
+
+  margin: 0;
+}
