@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { ArrowUp, ArrowUpRight, Lock } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -81,9 +82,9 @@ export default function Footer({ onBookClick }: FooterProps) {
         <div className="footer-grid">
           {/* Brand & Confidentiality Note */}
           <div className="footer-brand-col footer-stagger">
-            <a href="#" className="footer-logo">
+            <Link href="/" className="footer-logo">
               Δρ. Μαρία-Ιωάννα Καϊτζή
-            </a>
+            </Link>
             <p className="footer-bio">
               Κλινική Ψυχολόγος που προσφέρει ουσιαστική, επιστημονικά
               τεκμηριωμένη διαδικτυακή ψυχοθεραπεία σε ένα ήρεμο και απόλυτα
@@ -100,24 +101,24 @@ export default function Footer({ onBookClick }: FooterProps) {
             <h3 className="footer-col__title">Ιατρείο</h3>
             <ul className="footer-links">
               <li>
-                <a href="#about" className="footer-link">
+                <Link href="/#about" className="footer-link">
                   Σχετικά
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="footer-link">
+                <Link href="/#services" className="footer-link">
                   Υπηρεσίες
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#support-areas" className="footer-link">
+                <Link href="/#support-areas" className="footer-link">
                   Τομείς Εστίασης
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#process" className="footer-link">
+                <Link href="/#process" className="footer-link">
                   Πώς Λειτουργεί
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -136,14 +137,14 @@ export default function Footer({ onBookClick }: FooterProps) {
                 </button>
               </li>
               <li>
-                <a href="#process" className="footer-link">
+                <Link href="/#process" className="footer-link">
                   Εχέμυθη Λήψη Ιστορικού
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/privacy-policy" className="footer-link">
+                <Link href="/privacy-policy" className="footer-link">
                   Απόρρητο &amp; Πρότυπα
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

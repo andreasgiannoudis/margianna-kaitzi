@@ -83,7 +83,7 @@ export default function Header({ onBookClick }: HeaderProps) {
         <div className="mobile-fullscreen-inner">
           <div className="mobile-fullscreen-links">
             <a
-              href="#about"
+              href="/#about"
               className="mobile-fullscreen-link"
               onClick={handleNavClick}
               tabIndex={isMobileMenuOpen ? 0 : -1}
@@ -91,7 +91,7 @@ export default function Header({ onBookClick }: HeaderProps) {
               Σχετικά
             </a>
             <a
-              href="#services"
+              href="/#services"
               className="mobile-fullscreen-link"
               onClick={handleNavClick}
               tabIndex={isMobileMenuOpen ? 0 : -1}
@@ -99,7 +99,7 @@ export default function Header({ onBookClick }: HeaderProps) {
               Υπηρεσίες
             </a>
             <a
-              href="#privacy"
+              href="/#privacy"
               className="mobile-fullscreen-link"
               onClick={handleNavClick}
               tabIndex={isMobileMenuOpen ? 0 : -1}
