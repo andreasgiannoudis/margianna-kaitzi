@@ -14,6 +14,17 @@ interface BookingModalProps {
 type Step = 'details' | 'calendar';
 type SessionPlatform = 'Doxy.me' | 'Microsoft Teams';
 
+const FOCUS_AREAS = [
+  'Άγχος & στρες',
+  'Διάθεση & συναισθηματική εξάντληση',
+  'Σχέσεις & όρια',
+  'Μεταβάσεις ζωής & ταυτότητα',
+  'Αυτοεκτίμηση & τραύμα',
+  'Δεν είμαι σίγουρος/η — θέλω να το συζητήσουμε',
+] as const;
+
+type FocusArea = (typeof FOCUS_AREAS)[number];
+
 export default function BookingModal({
   isOpen,
   onClose,
@@ -24,6 +35,7 @@ export default function BookingModal({
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [platform, setPlatform] = useState<SessionPlatform>('Doxy.me');
+  const [focusArea, setFocusArea] = useState<FocusArea>('Άγχος & στρες');
   const [formError, setFormError] = useState<string | null>(null);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
 
@@ -179,6 +191,33 @@ export default function BookingModal({
               </div>
 
               <fieldset className="booking-field">
+                <legend>Τι σας φέρνει στη θεραπεία αυτή την περίοδο;</legend>
+                <div
+                  className="booking-focus-options"
+                  role="radiogroup"
+                  aria-label="Θέμα συνεδρίας"
+                >
+                  {FOCUS_AREAS.map((area) => (
+                    <button
+                      key={area}
+                      type="button"
+                      role="radio"
+                      aria-checked={focusArea === area}
+                      className={`booking-focus-btn ${
+                        focusArea === area ? 'is-active' : ''
+                      }`}
+                      onClick={() => setFocusArea(area)}
+                    >
+                      {area}
+                    </button>
+                  ))}
+                </div>
+                <span className="booking-field-hint">
+                  Ενδεικτικός προσανατολισμός — δεν απαιτείται αναλυτικό ιστορικό.
+                </span>
+              </fieldset>
+
+              <fieldset className="booking-field">
                 <legend>Προτιμώμενη πλατφόρμα συνεδρίας</legend>
                 <div className="booking-platform-options">
                   {(['Doxy.me', 'Microsoft Teams'] as const).map((option) => (
@@ -238,7 +277,9 @@ export default function BookingModal({
                   onClick={() => setStep('details')}
                 >
                   <ArrowLeft size={14} />
-                  <span>Αλλαγή στοιχείων ({platform})</span>
+                  <span>
+                    Αλλαγή στοιχείων ({platform} · {focusArea})
+                  </span>
                 </button>
 
                 <div className="booking-step-footer">
@@ -265,7 +306,7 @@ export default function BookingModal({
                   theme: 'light',
                   name: fullName.trim(),
                   email: email.trim(),
-                  notes: `Preferred platform: ${platform}`,
+                  notes: `Preferred platform: ${platform} | Focus: ${focusArea}`,
                 }}
               />
             </div>
