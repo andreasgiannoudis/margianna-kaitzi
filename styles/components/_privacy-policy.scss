@@ -1,0 +1,179 @@
+@use 'sass:color';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.policy-page {
+//   width: 100%;
+  background-color: $color-bg-primary;
+  color: $color-text-main;
+  padding: 3rem 1.25rem 6rem;
+
+  @media (min-width: 768px) {
+    padding: 4.5rem 2.5rem 7.5rem;
+  }
+}
+
+.policy-container {
+  max-width: 62rem;
+  margin: 0 auto;
+}
+
+.policy-topbar {
+  margin-bottom: 2.5rem;
+}
+
+.policy-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: $font-sans;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: $color-text-muted;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $color-text-main;
+  }
+}
+
+.policy-header {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba($color-border, 0.85);
+}
+
+.policy-eyebrow {
+  display: block;
+  font-family: $font-sans;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+  margin-bottom: 0.85rem;
+}
+
+.policy-title {
+  font-family: $font-serif;
+  font-size: clamp(2.35rem, 5vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.1rem;
+  color: $color-text-main;
+}
+
+.policy-lead {
+  font-family: $font-sans;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: $color-text-muted;
+  max-width: 44rem;
+  margin: 0 0 1rem;
+}
+
+.policy-updated {
+  font-family: $font-sans;
+  font-size: 0.8rem;
+  color: $color-text-muted;
+  margin: 0;
+}
+
+.policy-toc {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid rgba($color-border, 0.85);
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &__link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    padding: 0.9rem 0.25rem;
+    border-bottom: 1px solid rgba($color-border, 0.5);
+    font-family: $font-sans;
+    font-size: 0.86rem;
+    color: $color-text-muted;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    span:first-child {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      color: $color-accent;
+    }
+
+    &:hover {
+      color: $color-text-main;
+    }
+  }
+}
+
+.policy-sections {
+  margin-top: 1rem;
+}
+
+.policy-section {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 2.25rem 0;
+  border-bottom: 1px solid rgba($color-border, 0.65);
+  scroll-margin-top: 5rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 2.75rem 0;
+  }
+
+  &__index {
+    font-family: $font-sans;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: $color-text-muted;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.35rem;
+  }
+
+  &__body {
+    min-width: 0;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0 0 0.9rem;
+    color: $color-text-main;
+  }
+
+  &__text {
+    font-family: $font-sans;
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: $color-text-muted;
+    margin: 0 0 0.9rem;
+  }
+
+  &__list {
+    margin: 0.5rem 0 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-family: $font-sans;
+    font-size: 0.94rem;
+    line-height: 1.72;
+    color: $color-text-main;
+  }
+}

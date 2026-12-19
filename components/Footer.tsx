@@ -141,7 +141,7 @@ export default function Footer({ onBookClick }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="#privacy" className="footer-link">
+                <a href="/privacy-policy" className="footer-link">
                   Απόρρητο &amp; Πρότυπα
                 </a>
               </li>
