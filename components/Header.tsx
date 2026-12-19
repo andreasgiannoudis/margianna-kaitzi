@@ -51,8 +51,8 @@ export default function Header({ onBookClick }: HeaderProps) {
             <Link href="/#services" className="nav-link" onClick={handleNavClick}>
               Υπηρεσίες
             </Link>
-            <Link href="/#privacy" className="nav-link" onClick={handleNavClick}>
-              Εχεμύθεια
+            <Link href="/#process" className="nav-link" onClick={handleNavClick}>
+              Διαδικασία
             </Link>
             <button
               type="button"
@@ -111,12 +111,12 @@ export default function Header({ onBookClick }: HeaderProps) {
               Υπηρεσίες
             </Link>
             <Link
-              href="/#privacy"
+              href="/#process"
               className="mobile-fullscreen-link"
               onClick={handleNavClick}
               tabIndex={isMobileMenuOpen ? 0 : -1}
             >
-              Εχεμύθεια
+              Διαδικασία
             </Link>
           </div>
 

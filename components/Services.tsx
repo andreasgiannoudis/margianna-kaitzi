@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
 interface ServicesProps {
@@ -216,21 +217,24 @@ export default function Services({ onBookClick }: ServicesProps) {
       title: 'Διαδικτυακή Ψυχοθεραπεία',
       description:
         'Ατομικές συνεδρίες προσαρμοσμένες στη διαχείριση του άγχους, τις μεταβατικές φάσεις ζωής και τη συναισθηματική ευεξία, μέσω ασφαλούς βιντεοκλήσης υψηλής ευκρίνειας.',
-      cta: 'Μάθετε περισσότερα',
+      cta: 'Ξεκινήστε συνεδρία',
+      href: undefined,
       Illustration: PsychotherapyIllustration,
     },
     {
       title: 'Ευέλικτος Προγραμματισμός',
       description:
         'Άμεση κράτηση ραντεβού με αυτόματη προσαρμογή ζώνης ώρας, εύκολη αλλαγή ώρας και αυτόματες υπενθυμίσεις.',
-      cta: 'Κλείστε συνεδρία',
+      cta: 'Επιλογή ώρας',
+      href: undefined,
       Illustration: SchedulingIllustration,
     },
     {
       title: 'Απόλυτη Εχεμύθεια',
       description:
         'Πλήρης προστασία προσωπικών δεδομένων με αυστηρά ιατρικά πρότυπα ασφάλειας και κρυπτογραφημένη αποθήκευση.',
-      cta: 'Τα πρότυπά μας',
+      cta: 'Πολιτική απορρήτου',
+      href: '/privacy-policy',
       Illustration: ConfidentialityIllustration,
     },
   ];
@@ -265,7 +269,7 @@ export default function Services({ onBookClick }: ServicesProps) {
       </div>
 
       <div className="services-grid">
-        {services.map(({ title, description, cta, Illustration }) => (
+        {services.map(({ title, description, cta, href, Illustration }) => (
           <div key={title} className="service-card">
             <div className="service-card__illustration">
               <Illustration />
@@ -274,10 +278,21 @@ export default function Services({ onBookClick }: ServicesProps) {
             <h3 className="service-card__title">{title}</h3>
             <p className="service-card__text">{description}</p>
 
-            <button onClick={onBookClick} className="service-card__action">
-              <span>{cta}</span>
-              <ArrowUpRight size={15} strokeWidth={1.75} />
-            </button>
+            {href ? (
+              <Link href={href} className="service-card__action">
+                <span>{cta}</span>
+                <ArrowUpRight size={15} strokeWidth={1.75} />
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={onBookClick}
+                className="service-card__action"
+              >
+                <span>{cta}</span>
+                <ArrowUpRight size={15} strokeWidth={1.75} />
+              </button>
+            )}
           </div>
         ))}
       </div>
