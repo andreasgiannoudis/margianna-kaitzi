@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 interface HeaderProps {
   onBookClick: () => void;
@@ -36,20 +37,23 @@ export default function Header({ onBookClick }: HeaderProps) {
     <>
       <header className="nav-wrapper">
         <nav className="nav-header" aria-label="Κύρια πλοήγηση">
-          <a href="#" className="nav-logo" onClick={handleNavClick}>
+          <Link href="/" className="nav-logo" onClick={handleNavClick}>
             Δρ. Μαρία-Ιωάννα Καϊτζή
-          </a>
+          </Link>
 
           <div className="nav-links">
-            <a href="#about" className="nav-link">
+            <Link href="/" className="nav-link" onClick={handleNavClick}>
+              Αρχική
+            </Link>
+            <Link href="/#about" className="nav-link" onClick={handleNavClick}>
               Σχετικά
-            </a>
-            <a href="#services" className="nav-link">
+            </Link>
+            <Link href="/#services" className="nav-link" onClick={handleNavClick}>
               Υπηρεσίες
-            </a>
-            <a href="#privacy" className="nav-link">
+            </Link>
+            <Link href="/#privacy" className="nav-link" onClick={handleNavClick}>
               Εχεμύθεια
-            </a>
+            </Link>
             <button
               type="button"
               onClick={onBookClick}
@@ -82,30 +86,38 @@ export default function Header({ onBookClick }: HeaderProps) {
       >
         <div className="mobile-fullscreen-inner">
           <div className="mobile-fullscreen-links">
-            <a
+            <Link
+              href="/"
+              className="mobile-fullscreen-link"
+              onClick={handleNavClick}
+              tabIndex={isMobileMenuOpen ? 0 : -1}
+            >
+              Αρχική
+            </Link>
+            <Link
               href="/#about"
               className="mobile-fullscreen-link"
               onClick={handleNavClick}
               tabIndex={isMobileMenuOpen ? 0 : -1}
             >
               Σχετικά
-            </a>
-            <a
+            </Link>
+            <Link
               href="/#services"
               className="mobile-fullscreen-link"
               onClick={handleNavClick}
               tabIndex={isMobileMenuOpen ? 0 : -1}
             >
               Υπηρεσίες
-            </a>
-            <a
+            </Link>
+            <Link
               href="/#privacy"
               className="mobile-fullscreen-link"
               onClick={handleNavClick}
               tabIndex={isMobileMenuOpen ? 0 : -1}
             >
               Εχεμύθεια
-            </a>
+            </Link>
           </div>
 
           <div className="mobile-fullscreen-footer">
