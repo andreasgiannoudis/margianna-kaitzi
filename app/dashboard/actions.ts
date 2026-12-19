@@ -4,11 +4,14 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createSupabaseAdminClient, createSupabaseServerClient } from '@/lib/supabase/server';
 import { isAdminEmail, requireAdminUser } from '@/lib/auth/admin';
+import { uploadCompressedWebpViaEdge } from '@/lib/media/process-image';
 
 export interface ActionState {
   error?: string;
   success?: string;
 }
+
+const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 export async function loginAction(
   _prevState: ActionState,
@@ -36,7 +39,7 @@ export async function loginAction(
     return { error: 'Αυτός ο λογαριασμός δεν έχει δικαίωμα πρόσβασης.' };
   }
 
-  redirect('/dashboard/blog');
+  redirect('/dashboard');
 }
 
 export async function logoutAction() {
@@ -66,7 +69,10 @@ export async function upsertPostAction(
   const category = String(formData.get('category') ?? '').trim();
   const excerpt = String(formData.get('excerpt') ?? '').trim();
   const content = String(formData.get('content') ?? '').trim();
-  const coverRaw = String(formData.get('cover_image_url') ?? '').trim();
+  const existingCoverUrl =
+    String(formData.get('existing_cover_image_url') ?? '').trim() || null;
+  const removeCover = formData.get('remove_cover') === 'on';
+  const coverFile = formData.get('cover_image') as File | null;
   const status = String(formData.get('status') ?? 'draft'); // 'draft' | 'published'
   const rawSlug = String(formData.get('slug') ?? '').trim();
   const slug = slugifyGreekOrLatin(rawSlug || title);
@@ -75,7 +81,35 @@ export async function upsertPostAction(
     return { error: 'Συμπληρώστε όλα τα υποχρεωτικά πεδία.' };
   }
 
-  const adminDb = createSupabaseAdminClient();
+  let cover_image_url = removeCover ? null : existingCoverUrl;
+
+  if (coverFile && coverFile.size > 0) {
+    if (!ALLOWED_IMAGE_TYPES.includes(coverFile.type)) {
+      return { error: 'Επιτρέπονται μόνο εικόνες JPG, PNG ή WebP.' };
+    }
+
+    if (coverFile.size > 4 * 1024 * 1024) {
+      return { error: 'Η εικόνα εξωφύλλου πρέπει να είναι έως 4MB.' };
+    }
+
+    try {
+      const uploaded = await uploadCompressedWebpViaEdge({
+        file: coverFile,
+        bucket: 'blog-covers',
+        folder: 'covers',
+        slug,
+      });
+      cover_image_url = uploaded.publicUrl;
+    } catch (err) {
+      return {
+        error:
+          err instanceof Error
+            ? err.message
+            : 'Αποτυχία μεταφόρτωσης εικόνας εξωφύλλου.',
+      };
+    }
+  }
+
   const publishedAt =
     status === 'published' ? new Date().toISOString() : null;
 
@@ -85,10 +119,11 @@ export async function upsertPostAction(
     category,
     excerpt,
     content,
-    cover_image_url: coverRaw || null,
+    cover_image_url,
     published_at: publishedAt,
   };
 
+  const adminDb = createSupabaseAdminClient();
   const { error } = id
     ? await adminDb.from('posts').update(payload).eq('id', id)
     : await adminDb.from('posts').insert(payload);
@@ -130,7 +165,6 @@ export async function deletePostAction(formData: FormData) {
   revalidatePath('/dashboard/blog');
 }
 
-
 export async function updateProfileAction(
   _prevState: ActionState,
   formData: FormData
@@ -150,41 +184,36 @@ export async function updateProfileAction(
     return { error: 'Συμπληρώστε όνομα, τίτλο και βιογραφικό.' };
   }
 
-  const adminDb = createSupabaseAdminClient();
   let avatar_url = removeAvatar ? null : existingAvatarUrl;
 
   if (avatarFile && avatarFile.size > 0) {
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-    if (!allowedTypes.includes(avatarFile.type)) {
+    if (!ALLOWED_IMAGE_TYPES.includes(avatarFile.type)) {
       return { error: 'Επιτρέπονται μόνο εικόνες JPG, PNG ή WebP.' };
     }
 
-    if (avatarFile.size > 3 * 1024 * 1024) {
-      return { error: 'Η εικόνα πρέπει να είναι έως 3MB.' };
+    if (avatarFile.size > 2 * 1024 * 1024) {
+      return { error: 'Η εικόνα πρέπει να είναι έως 2MB.' };
     }
 
-    const ext = avatarFile.type === 'image/png' ? 'png' : avatarFile.type === 'image/webp' ? 'webp' : 'jpg';
-    const filePath = `profile/avatar-${Date.now()}.${ext}`;
-    const bytes = Buffer.from(await avatarFile.arrayBuffer());
-
-    const { error: uploadError } = await adminDb.storage
-      .from('avatars')
-      .upload(filePath, bytes, {
-        contentType: avatarFile.type,
-        upsert: true,
+    try {
+      const uploaded = await uploadCompressedWebpViaEdge({
+        file: avatarFile,
+        bucket: 'avatars',
+        folder: 'profile',
+        slug: 'avatar',
       });
-
-    if (uploadError) {
-      return { error: `Αποτυχία μεταφόρτωσης εικόνας: ${uploadError.message}` };
+      avatar_url = uploaded.publicUrl;
+    } catch (err) {
+      return {
+        error:
+          err instanceof Error
+            ? err.message
+            : 'Αποτυχία μεταφόρτωσης εικόνας.',
+      };
     }
-
-    const { data: publicUrlData } = adminDb.storage
-      .from('avatars')
-      .getPublicUrl(filePath);
-
-    avatar_url = publicUrlData.publicUrl;
   }
 
+  const adminDb = createSupabaseAdminClient();
   const { error } = await adminDb
     .from('site_profile')
     .upsert({

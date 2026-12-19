@@ -83,7 +83,6 @@ export default async function BlogPage() {
         <header className="blog-header">
           <div className="blog-header__top">
             <span className="blog-eyebrow">
-              <Sparkles size={13} strokeWidth={1.75} aria-hidden="true" />
               Ψυχοεκπαίδευση
             </span>
             {posts.length > 0 && (

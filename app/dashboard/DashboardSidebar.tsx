@@ -2,12 +2,19 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FileText, User, ExternalLink, LogOut } from 'lucide-react';
+import {
+  LayoutDashboard,
+  FileText,
+  User,
+  ExternalLink,
+  LogOut,
+} from 'lucide-react';
 import { logoutAction } from '@/app/dashboard/actions';
 
 const navItems = [
-    { href: '/dashboard/account', label: 'Λογαριασμός', icon: User },
-    { href: '/dashboard/blog', label: 'Άρθρα (Blog)', icon: FileText },
+  { href: '/dashboard', label: 'Αρχική', icon: LayoutDashboard, exact: true },
+  { href: '/dashboard/account', label: 'Λογαριασμός', icon: User },
+  { href: '/dashboard/blog', label: 'Άρθρα (Blog)', icon: FileText },
 ];
 
 export function DashboardSidebar({ email }: { email: string }) {
@@ -22,8 +29,10 @@ export function DashboardSidebar({ email }: { email: string }) {
       </div>
 
       <nav className="dash-sidebar__nav">
-        {navItems.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href || pathname.startsWith(`${href}/`);
+        {navItems.map(({ href, label, icon: Icon, exact }) => {
+          const active = exact
+            ? pathname === href
+            : pathname === href || pathname.startsWith(`${href}/`);
           return (
             <Link
               key={href}
@@ -35,11 +44,6 @@ export function DashboardSidebar({ email }: { email: string }) {
             </Link>
           );
         })}
-
-        <Link href="/blog" className="dash-nav-link dash-nav-link--muted">
-          <ExternalLink size={16} strokeWidth={1.75} />
-          <span>Προβολή Blog</span>
-        </Link>
       </nav>
 
       <form action={logoutAction} className="dash-sidebar__footer">

@@ -1,8 +1,8 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { Plus, Pencil, Trash2 } from 'lucide-react';
+import { Plus, Pencil } from 'lucide-react';
 import { createSupabaseAdminClient } from '@/lib/supabase/server';
-import { deletePostAction } from '@/app/dashboard/actions';
+import { DeletePostButton } from '@/components/dashboard/DeletePostButton';
 import { estimateReadingTimeMinutes } from '@/lib/reading-time';
 import type { Post } from '@/lib/posts';
 
@@ -53,17 +53,11 @@ async function PostsTable() {
                 >
                   <Pencil size={15} />
                 </Link>
-                <form action={deletePostAction}>
-                  <input type="hidden" name="id" value={post.id} />
-                  <input type="hidden" name="slug" value={post.slug} />
-                  <button
-                    type="submit"
-                    className="dash-icon-btn dash-icon-btn--danger"
-                    title="Διαγραφή"
-                  >
-                    <Trash2 size={15} />
-                  </button>
-                </form>
+                <DeletePostButton
+                  id={post.id}
+                  slug={post.slug}
+                  title={post.title}
+                />
               </td>
             </tr>
           ))}
