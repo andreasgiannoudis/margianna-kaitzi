@@ -24,22 +24,22 @@ const steps = [
     number: '01',
     title: 'Επιλέξτε την Ώρα σας',
     description:
-      'Επιλέξτε μια διαθέσιμη ημέρα και ώρα που εξυπηρετεί το πρόγραμμά σας μέσω του ασφαλούς ημερολογίου μας. Οι ζώνες ώρας προσαρμόζονται αυτόματα.',
+      'Επιλέξτε μια διαθέσιμη ημέρα και ώρα που εξυπηρετεί το πρόγραμμά σας μέσω του ημερολογίου κρατήσεων. Οι ζώνες ώρας προσαρμόζονται αυτόματα.',
     meta: '50 λεπτά · Αρχική ή τακτική συνεδρία',
   },
   {
     number: '02',
     title: 'Εχέμυθη Λήψη Ιστορικού',
     description:
-      'Συμπληρώστε ένα σύντομο, κρυπτογραφημένο ερωτηματολόγιο πριν από τη συνεδρία, ώστε να μοιραστείτε τους στόχους και όσα θα θέλατε να εστιάσουμε.',
-    meta: 'Κρυπτογράφηση από άκρο σε άκρο · ~5 λεπτά',
+      'Συμπληρώστε ένα σύντομο ερωτηματολόγιο πριν από τη συνεδρία, ώστε να μοιραστείτε τους στόχους σας και όσα θα θέλατε να εστιάσουμε.',
+    meta: 'Ιδιωτική προετοιμασία · ~5 λεπτά',
   },
   {
     number: '03',
     title: 'Ξεκινήστε τη Συνεδρία σας',
     description:
-      'Συνδεθείτε στην ιδιωτική, κρυπτογραφημένη αίθουσα βιντεοκλήσης υψηλής ευκρίνειας από την άνεση του δικού σας χώρου με ένα μόνο κλικ.',
-    meta: 'Χωρίς λήψεις · Ιδιωτικός σύνδεσμος περιηγητή',
+      'Συνδεθείτε μέσω Doxy.me (απευθείας από τον περιηγητή, χωρίς εγκατάσταση) ή Microsoft Teams με τον ιδιωτικό σύνδεσμο που θα λάβετε πριν τη συνεδρία.',
+    meta: 'Doxy.me ή Microsoft Teams · Ιδιωτικός σύνδεσμος',
   },
 ];
 
@@ -83,14 +83,10 @@ export default function Process({ onBookClick }: ProcessProps) {
     <div className="process-preview-card">
       {/* Top Window Bar */}
       <div className="preview-topbar">
-        <div className="preview-dots" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
+        <span className="preview-topbar-label">Ροή Συνεδρίας</span>
         <div className="preview-badge">
           <Lock size={12} />
-          <span>Κρυπτογραφημένη Πύλη Θεραπευόμενου</span>
+          <span>Πύλη Θεραπευόμενου</span>
         </div>
       </div>
 
@@ -130,7 +126,7 @@ export default function Process({ onBookClick }: ProcessProps) {
 
           <div className="preview-footer-bar preview-animate">
             <span className="preview-footer-note">
-              Δωρεάν αλλαγή ώρας έως και 24 ώρες νωρίτερα
+              Αλλαγή ώρας έως και 24 ώρες νωρίτερα
             </span>
             <button
               type="button"
@@ -153,7 +149,7 @@ export default function Process({ onBookClick }: ProcessProps) {
               <h4 className="preview-title">Εχέμυθος Αναστοχασμός</h4>
             </div>
             <span className="preview-pill">
-              <ShieldCheck size={13} /> GDPR &amp; HIPAA
+              <ShieldCheck size={13} /> GDPR
             </span>
           </div>
 
@@ -164,7 +160,7 @@ export default function Process({ onBookClick }: ProcessProps) {
               </span>
               <div className="preview-field__box">
                 «Διανύω μια πρόσφατη επαγγελματική μετάβαση και αναζητώ
-                ουσιαστικά εργαλεία για να διαχειριστώ το καθημερινό άγχος...»
+                καθαρότερο πλαίσιο για να διαχειριστώ το καθημερινό άγχος...»
               </div>
             </div>
 
@@ -173,43 +169,43 @@ export default function Process({ onBookClick }: ProcessProps) {
                 <span className="preview-check-icon">
                   <Check size={12} />
                 </span>
-                <span>Καμία παρακολούθηση ή ανάλυση από τρίτους</span>
+                <span>Καμία κοινοποίηση στοιχείων σε τρίτους</span>
               </div>
               <div className="preview-check-item">
                 <span className="preview-check-icon">
                   <Check size={12} />
                 </span>
-                <span>Εξετάζεται ιδιωτικά πριν από τη συνεδρία μας</span>
+                <span>Διαβάζεται ιδιωτικά πριν από τη συνεδρία μας</span>
               </div>
             </div>
           </div>
 
           <div className="preview-footer-bar preview-animate">
             <span className="preview-footer-note">
-              Διαρκεί λιγότερο από 5 λεπτά
+              Διαρκεί περίπου 5 λεπτά
             </span>
             <button
               type="button"
               onClick={onBookClick}
               className="preview-inline-btn"
             >
-              <span>Κράτηση &amp; Πρόσβαση στη Φόρμα</span>
+              <span>Κράτηση &amp; Φόρμα</span>
               <ArrowRight size={14} />
             </button>
           </div>
         </div>
       )}
 
-      {/* STEP 03 PREVIEW: Private Video Sanctuary */}
+      {/* STEP 03 PREVIEW: Doxy.me / Microsoft Teams */}
       {stepIndex === 2 && (
         <div className="preview-body">
           <div className="preview-header-row preview-animate">
             <div>
               <span className="preview-eyebrow">Βήμα 03 · Ζωντανή Συνεδρία</span>
-              <h4 className="preview-title">Ιδιωτική Αίθουσα Συνεδρίας</h4>
+              <h4 className="preview-title">Doxy.me ή Microsoft Teams</h4>
             </div>
             <span className="preview-pill is-live">
-              <span className="live-dot" /> Κρυπτογράφηση E2E
+              <span className="live-dot" /> Ιδιωτικός Σύνδεσμος
             </span>
           </div>
 
@@ -219,22 +215,23 @@ export default function Process({ onBookClick }: ProcessProps) {
             </div>
             <p className="preview-video-name">Δρ. Μαρία-Ιωάννα Καϊτζή</p>
             <p className="preview-video-status">
-              Η ιδιωτική σας αίθουσα είναι έτοιμη · Κρυπτογραφημένη ροή HD
+              Σύνδεση μέσω Doxy.me (χωρίς λήψη) ή Microsoft Teams κατόπιν
+              επιλογής
             </p>
 
             <div className="preview-video-controls">
               <span className="control-pill">
-                <Mic size={14} /> Ήχος Έτοιμος
+                <Mic size={14} /> Μικρόφωνο
               </span>
               <span className="control-pill">
-                <Video size={14} /> Βίντεο HD
+                <Video size={14} /> Κάμερα HD
               </span>
             </div>
           </div>
 
           <div className="preview-footer-bar preview-animate">
             <span className="preview-footer-note">
-              Λειτουργεί απευθείας στον περιηγητή σας
+              Ο σύνδεσμος αποστέλλεται μετά την επιβεβαίωση
             </span>
             <button
               type="button"
@@ -258,8 +255,8 @@ export default function Process({ onBookClick }: ProcessProps) {
           <span className="process-subtitle">Η Διαδρομή του Θεραπευόμενου</span>
           <h2 className="process-heading">Πώς ξεκινάμε μαζί</h2>
           <p className="process-subtext">
-            Μια απλή, διαφανής διαδικασία σχεδιασμένη ώστε να διασφαλίζει την
-            ιδιωτικότητα και την άνεσή σας από το πρώτο κιόλας κλικ.
+            Μια απλή, διαφανής διαδικασία από την επιλογή ώρας έως τη σύνδεση
+            σε Doxy.me ή Microsoft Teams.
           </p>
         </div>
 
@@ -286,7 +283,6 @@ export default function Process({ onBookClick }: ProcessProps) {
                     className="process-step-btn"
                     onClick={() => handleStepSelect(index)}
                     onMouseEnter={() => {
-                      // Only trigger hover switch on desktop pointers
                       if (window.innerWidth >= 1024) {
                         handleStepSelect(index);
                       }
@@ -341,7 +337,7 @@ export default function Process({ onBookClick }: ProcessProps) {
         {/* Bottom Primary CTA */}
         <div className="process-cta-wrapper">
           <button onClick={onBookClick} className="btn-primary">
-            Προγραμματίστε την Πρώτη σας Συνεδρία
+            Προγραμματίστε την πρώτη σας συνεδρία
           </button>
         </div>
       </div>
