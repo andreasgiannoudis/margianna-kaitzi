@@ -1,15 +1,18 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Cal, { getCalApi } from '@calcom/embed-react';
-import { Lock, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Lock, X } from 'lucide-react';
 
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
-  calLink: string; // e.g., "dr-name/initial-consultation"
+  calLink: string;
   onBookingComplete?: (bookingData: unknown) => void;
 }
+
+type Step = 'details' | 'calendar';
+type SessionPlatform = 'Doxy.me' | 'Microsoft Teams';
 
 export default function BookingModal({
   isOpen,
@@ -17,9 +20,25 @@ export default function BookingModal({
   calLink,
   onBookingComplete,
 }: BookingModalProps) {
+  const [step, setStep] = useState<Step>('details');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [platform, setPlatform] = useState<SessionPlatform>('Doxy.me');
+  const [formError, setFormError] = useState<string | null>(null);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
 
+  const normalizedCalLink = useMemo(
+    () =>
+      calLink
+        .replace(/^https?:\/\/(www\.)?cal\.com\//i, '')
+        .replace(/^\/+/, '')
+        .trim(),
+    [calLink]
+  );
+
   useEffect(() => {
+    if (step !== 'calendar') return;
+
     let active = true;
 
     (async () => {
@@ -47,9 +66,8 @@ export default function BookingModal({
     return () => {
       active = false;
     };
-  }, [onBookingComplete]);
+  }, [step, onBookingComplete]);
 
-  // Close on Escape key & lock background scroll while open
   useEffect(() => {
     if (!isOpen) return;
 
@@ -72,15 +90,31 @@ export default function BookingModal({
 
   if (!isOpen) return null;
 
-  const handleClose = () => {
+  const resetAndClose = () => {
     setBookingConfirmed(false);
+    setFormError(null);
+    setStep('details');
     onClose();
+  };
+
+  const handleContinueToSlots = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedEmail.includes('@')) {
+      setFormError('Συμπληρώστε ονοματεπώνυμο και έγκυρο email.');
+      return;
+    }
+
+    setFormError(null);
+    setStep('calendar');
   };
 
   return (
     <div
       className="booking-modal-overlay"
-      onClick={handleClose}
+      onClick={resetAndClose}
       role="dialog"
       aria-modal="true"
       aria-label="Κράτηση συνεδρίας"
@@ -91,17 +125,22 @@ export default function BookingModal({
       >
         <div className="booking-modal-header">
           <div className="booking-modal-meta">
-            <span className="booking-modal-eyebrow">Ιδιωτικός Προγραμματισμός</span>
+            <span className="booking-modal-eyebrow">
+              {step === 'details' ? 'Στοιχεία επικοινωνίας' : 'Επιλογή ώρας'}
+            </span>
             <div className="booking-modal-privacy">
               <Lock size={12} />
-              <span>Συμπληρώστε εδώ μόνο βασικά στοιχεία επικοινωνίας· η κλινική λήψη ιστορικού ακολουθεί με ασφάλεια</span>
+              <span>
+                Μόνο βασικά στοιχεία εδώ· η κλινική λήψη ιστορικού ακολουθεί
+                ιδιωτικά
+              </span>
             </div>
           </div>
 
           <button
             type="button"
             className="booking-modal-close"
-            onClick={handleClose}
+            onClick={resetAndClose}
             aria-label="Κλείσιμο παραθύρου κράτησης"
           >
             <X size={18} />
@@ -109,19 +148,136 @@ export default function BookingModal({
         </div>
 
         <div className="booking-modal-content">
-          <Cal
-            calLink={calLink}
-            style={{ width: '100%', height: '100%' }}
-            config={{
-              layout: 'month_view',
-              theme: 'light',
-            }}
-          />
+          {step === 'details' ? (
+            <form
+              className="booking-intake-form"
+              onSubmit={handleContinueToSlots}
+              noValidate
+            >
+              <div className="booking-field">
+                <label htmlFor="booking-name">Ονοματεπώνυμο</label>
+                <input
+                  id="booking-name"
+                  type="text"
+                  autoComplete="name"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="π.χ. Ελένη Παπαδοπούλου"
+                />
+              </div>
+
+              <div className="booking-field">
+                <label htmlFor="booking-email">Email επιβεβαίωσης</label>
+                <input
+                  id="booking-email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@example.com"
+                />
+              </div>
+
+              <fieldset className="booking-field">
+                <legend>Προτιμώμενη πλατφόρμα συνεδρίας</legend>
+                <div className="booking-platform-options">
+                  {(['Doxy.me', 'Microsoft Teams'] as const).map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      className={`booking-platform-btn ${
+                        platform === option ? 'is-active' : ''
+                      }`}
+                      onClick={() => setPlatform(option)}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+
+              {formError && <p className="booking-form-error">{formError}</p>}
+
+              <div className="booking-intake-actions">
+                <div className="booking-step-footer">
+                  <div
+                    className="booking-stepper"
+                    role="progressbar"
+                    aria-label="Πρόοδος κράτησης"
+                    aria-valuemin={1}
+                    aria-valuemax={2}
+                    aria-valuenow={1}
+                  >
+                    <span className="booking-stepper__segment is-complete" />
+                    <span className="booking-stepper__segment" />
+                  </div>
+                  <span className="booking-step-footer__label">
+                    1 / 2 · Επόμενο: Επιλογή ώρας
+                  </span>
+                </div>
+
+                <button type="submit" className="booking-next-btn">
+                  <span>Συνέχεια σε διαθέσιμες ώρες</span>
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+            </form>
+          ) : !normalizedCalLink ? (
+            <div className="booking-cal-fallback">
+              <p>Δεν έχει οριστεί έγκυρος σύνδεσμος ημερολογίου Cal.com.</p>
+              <button type="button" onClick={() => setStep('details')}>
+                Επιστροφή στα στοιχεία
+              </button>
+            </div>
+          ) : (
+            <div className="booking-calendar-wrap">
+              <div className="booking-calendar-toolbar">
+                <button
+                  type="button"
+                  className="booking-back-btn"
+                  onClick={() => setStep('details')}
+                >
+                  <ArrowLeft size={14} />
+                  <span>Αλλαγή στοιχείων ({platform})</span>
+                </button>
+
+                <div className="booking-step-footer">
+                  <div
+                    className="booking-stepper"
+                    role="progressbar"
+                    aria-label="Πρόοδος κράτησης"
+                    aria-valuemin={1}
+                    aria-valuemax={2}
+                    aria-valuenow={2}
+                  >
+                    <span className="booking-stepper__segment is-complete" />
+                    <span className="booking-stepper__segment is-complete" />
+                  </div>
+                  <span className="booking-step-footer__label">2 / 2</span>
+                </div>
+              </div>
+
+              <Cal
+                calLink={normalizedCalLink}
+                style={{ width: '100%', height: '100%' }}
+                config={{
+                  layout: 'month_view',
+                  theme: 'light',
+                  name: fullName.trim(),
+                  email: email.trim(),
+                  notes: `Preferred platform: ${platform}`,
+                }}
+              />
+            </div>
+          )}
         </div>
 
         {bookingConfirmed && (
           <div className="booking-modal-footer-notice">
-            <span>Η συνεδρία καταχωρήθηκε — ελέγξτε το email σας για επιβεβαίωση και τα επόμενα βήματα.</span>
+            <span>
+              Η συνεδρία καταχωρήθηκε — ελέγξτε το email σας για επιβεβαίωση και
+              τον σύνδεσμο ({platform}).
+            </span>
           </div>
         )}
       </div>
