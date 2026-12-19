@@ -25,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
+    <html lang="el" className={`${cormorant.variable} ${jakarta.variable}`}>
       <body>{children}</body>
     </html>
   );
