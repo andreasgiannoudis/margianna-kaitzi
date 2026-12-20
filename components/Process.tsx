@@ -43,10 +43,102 @@ const steps = [
   },
 ];
 
+// Calculates Orthodox Easter Sunday (Gregorian calendar) for a given year
+function getOrthodoxEaster(year: number): Date {
+  const a = year % 4;
+  const b = year % 7;
+  const c = year % 19;
+  const d = (19 * c + 15) % 30;
+  const e = (2 * a + 4 * b - d + 34) % 7;
+  const month = Math.floor((d + e + 114) / 31); // 3 = March, 4 = April (Julian)
+  const day = ((d + e + 114) % 31) + 1;
+
+  // Convert Julian date to Gregorian (+13 days for 1900-2099)
+  const easter = new Date(year, month - 1, day);
+  easter.setDate(easter.getDate() + 13);
+  return easter;
+}
+
+function toDateKey(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function getGreekHolidays(year: number): Set<string> {
+  const fixed = [
+    `${year}-01-01`, // Πρωτοχρονιά
+    `${year}-01-06`, // Θεοφάνια
+    `${year}-03-25`, // 25η Μαρτίου
+    `${year}-05-01`, // Εργατική Πρωτομαγιά
+    `${year}-08-15`, // Κοίμηση της Θεοτόκου
+    `${year}-10-28`, // 28η Οκτωβρίου
+    `${year}-12-25`, // Χριστούγεννα
+    `${year}-12-26`, // Σύναξη Θεοτόκου
+  ];
+
+  const easter = getOrthodoxEaster(year);
+  const movableOffsets = [
+    -48, // Καθαρά Δευτέρα
+    -2, // Μεγάλη Παρασκευή
+    1, // Δευτέρα του Πάσχα
+    50, // Αγίου Πνεύματος
+  ];
+
+  const movable = movableOffsets.map((offset) => {
+    const d = new Date(easter);
+    d.setDate(d.getDate() + offset);
+    return toDateKey(d);
+  });
+
+  return new Set([...fixed, ...movable]);
+}
+
+function getNextWorkingDayLabel(fromDate = new Date()): string {
+  const candidate = new Date(fromDate);
+  candidate.setHours(0, 0, 0, 0);
+
+  // Start checking from tomorrow
+  candidate.setDate(candidate.getDate() + 1);
+
+  const holidayCache = new Map<number, Set<string>>();
+
+  while (true) {
+    const dayOfWeek = candidate.getDay();
+    const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+
+    const year = candidate.getFullYear();
+    if (!holidayCache.has(year)) {
+      holidayCache.set(year, getGreekHolidays(year));
+    }
+    const isHoliday = holidayCache.get(year)!.has(toDateKey(candidate));
+
+    if (!isWeekend && !isHoliday) {
+      break;
+    }
+
+    candidate.setDate(candidate.getDate() + 1);
+  }
+
+  const weekday = new Intl.DateTimeFormat('el-GR', {
+    weekday: 'short',
+  })
+    .format(candidate)
+    .replace('.', '');
+
+  return weekday;
+}
+
 export default function Process({ onBookClick }: ProcessProps) {
   const [activeStep, setActiveStep] = useState<number>(0);
   const [selectedSlot, setSelectedSlot] = useState<string>('17:00');
+  const [nextDayLabel, setNextDayLabel] = useState<string>('Δευ');
   const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setNextDayLabel(getNextWorkingDayLabel());
+  }, []);
 
   // Subtle GSAP crossfade + lift when switching steps
   useEffect(() => {
@@ -119,7 +211,9 @@ export default function Process({ onBookClick }: ProcessProps) {
                 }`}
               >
                 <Calendar size={14} />
-                <span>Πέμ · {slot}</span>
+                <span>
+                  {nextDayLabel} · {slot}
+                </span>
               </button>
             ))}
           </div>
